@@ -41,6 +41,6 @@ export function totals(rows: Row[]) {
   };
 }
 export const money = (n: number) =>
-  "â‚¹" + Math.round(n).toLocaleString("en-IN");
+  "\u20b9" + Math.round(n).toLocaleString("en-IN");
 export const pct = (n: number | null) =>
-  n === null ? "â€”" : (100 * n).toFixed(2).replace(/\.00$/, "") + "%";
+  n === null ? "\u2014" : (100 * n).toFixed(2).replace(/\.00$/, "") + "%";

@@ -1,0 +1,303 @@
+.hero {
+  grid-template-areas: "copy terrain" "capital terrain";
+  grid-template-columns: 1.12fr 1fr;
+  background-color: #1e1a2a;
+}
+.heroText {
+  grid-area: copy;
+  padding-bottom: 10px;
+}
+.hero h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(37px, 3.9vw, 61px);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  max-width: none;
+}
+.terrain {
+  grid-area: terrain;
+}
+.terrain img {
+  transform: scale(1.12);
+}
+.capitalRibbon {
+  grid-area: capital;
+  margin: 5px 0 21px 30px;
+  max-width: 410px;
+  position: relative;
+  z-index: 1;
+}
+.capitalRibbon > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  color: #d5cfdf;
+  font-size: 12px;
+}
+.capitalRibbon b {
+  color: white;
+  margin-left: 4px;
+}
+.capitalTrack {
+  height: 5px;
+  border-radius: 5px;
+  background: repeating-linear-gradient(120deg, #584d68 0 3px, #403849 3px 6px);
+  margin-top: 7px;
+}
+.capitalTrack i {
+  display: block;
+  height: 100%;
+  background: #b797ff;
+  border-radius: 5px;
+  transition: width 0.25s;
+}
+.atlas {
+  background-color: #191622;
+  background-image:
+    radial-gradient(ellipse at 71% 40%, #56347e42, transparent 54%),
+    radial-gradient(#ac91d139 1px, transparent 1px);
+  padding: 20px 24px;
+}
+.atlasHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 12px 0;
+}
+.atlasHeader small,
+.destination small:first-child {
+  color: #c1a5e5;
+  font:
+    600 10px Consolas,
+    monospace;
+  letter-spacing: 1px;
+}
+.atlasHeader h2 {
+  font:
+    400 32px/1.1 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 5px 0;
+}
+.atlasHeader span {
+  color: #d6ccdf;
+  font-size: 13px;
+}
+.atlasForecast {
+  text-align: right;
+}
+.atlasForecast strong {
+  display: block;
+  font:
+    400 42px/1 Georgia,
+    serif;
+  color: #e4d3ff;
+}
+.atlasScroller {
+  overflow-x: auto;
+}
+.paths {
+  display: block;
+  width: 100%;
+  height: 89px;
+}
+.paths path {
+  fill: none;
+  stroke: #847297;
+  stroke-width: 0.9;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.5;
+}
+.paths circle {
+  fill: #998aa8;
+}
+.paths .lit path {
+  stroke: #c8a1ff;
+  opacity: 0.9;
+  stroke-dasharray: 1;
+  path-length: 1;
+  stroke-dasharray: none;
+  animation: traceLight 0.4s ease-out;
+}
+.paths .lit circle {
+  fill: #eddeff;
+}
+.destinations {
+  display: grid;
+  gap: 12px;
+}
+.destination {
+  align-content: start;
+  justify-content: start;
+  text-align: left;
+  display: grid;
+  gap: 4px;
+  padding: 12px 16px;
+  background: #272330;
+  color: #eee9f5;
+  border: 1px solid #504859;
+}
+.destination b {
+  font-size: 21px;
+  letter-spacing: -0.04em;
+}
+.destination small {
+  color: #c6bbcd;
+}
+.destination.current,
+.destination:hover {
+  background: #3c2c50;
+  border-color: #bd95ed;
+  box-shadow: inset 0 2px #b492de;
+}
+.destination small:first-child {
+  color: #d1c0e0;
+}
+.descendants {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.comparison {
+  padding: 18px 22px;
+}
+.comparison .sectiontitle {
+  margin: 0;
+}
+.comparison .sectiontitle label:last-child {
+  font-size: 12px;
+}
+.quant {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) 100px;
+  gap: 20px;
+  align-items: center;
+  padding: 11px 0;
+  border-top: 1px solid #e7e2db;
+}
+.ruler {
+  height: 8px;
+  background:
+    repeating-linear-gradient(90deg, #ded8e8 0 1px, transparent 1px 10%),
+    #f0edf4;
+  position: relative;
+  margin: 7px 4px;
+}
+.ruler i,
+.ruler b {
+  position: absolute;
+  transition:
+    width 0.25s,
+    left 0.25s;
+}
+.ruler i {
+  background: #ab91de;
+  height: 100%;
+  border-radius: 5px;
+}
+.ruler b {
+  background: #53368b;
+  width: 3px;
+  height: 16px;
+  top: -4px;
+}
+.quant:nth-child(3) .ruler i {
+  background: #8ab9ae;
+}
+.copilot {
+  margin-top: 18px;
+}
+.copilot select {
+  margin-right: 10px;
+}
+.copilot output {
+  display: block;
+  margin-top: 12px;
+}
+.copilot li {
+  margin: 7px 0;
+}
+@keyframes traceLight {
+  from {
+    stroke-dasharray: 2 650;
+    stroke-dashoffset: 80;
+    opacity: 0.4;
+  }
+  to {
+    stroke-dasharray: 650 0;
+    stroke-dashoffset: 0;
+    opacity: 0.9;
+  }
+}
+@media (max-width: 740px) {
+  .capitalRibbon {
+    margin: 0 22px 20px;
+    max-width: 80%;
+  }
+  .hero {
+    padding-bottom: 1px;
+  }
+  .heroText {
+    padding-bottom: 14px;
+  }
+  .atlas {
+    padding: 14px;
+  }
+  .atlasHeader {
+    padding: 14px 0 0;
+  }
+  .atlasHeader h2 {
+    font-size: 24px;
+  }
+  .atlasScroller > div {
+    min-width: 0 !important;
+  }
+  .paths {
+    height: 63px;
+  }
+  .destinations {
+    gap: 4px;
+  }
+  .destination {
+    padding: 7px 5px;
+    min-width: 0;
+    gap: 4px;
+  }
+  .destination b {
+    font-size: 15px;
+  }
+  .destination span,
+  .destination small {
+    font-size: 10px;
+  }
+  .destination small:first-child {
+    letter-spacing: 0;
+  }
+  .comparison .sectiontitle {
+    display: block;
+  }
+  .quant {
+    grid-template-columns: 73px minmax(0, 1fr) 52px;
+    gap: 8px;
+  }
+  .quant small {
+    font-size: 10px;
+  }
+  .comparison {
+    padding: 13px;
+  }
+  .hero h2 {
+    font-size: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paths .lit path {
+    animation: none;
+  }
+  .ruler i,
+  .ruler b,
+  .capitalTrack i {
+    transition: none;
+  }
+}

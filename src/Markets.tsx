@@ -1,4 +1,5 @@
-﻿import { useMemo, useState } from "react";
+import { Lineage, Compare } from "./Lineage";
+import { useMemo, useState } from "react";
 import {
   GitFork,
   Plus,
@@ -23,8 +24,9 @@ import {
 const key = "markettrace:v1";
 type Branch = { id: string; title: string; a: number[]; parent: string };
 type Plan = ReturnType<typeof makePlan>;
-import {draft,type Experiment} from "./experiment";
-type State = { experiment?:Experiment;
+import { draft, type Experiment } from "./experiment";
+type State = {
+  experiment?: Experiment;
   version: 1;
   date: string;
   s: Inputs;
@@ -73,7 +75,17 @@ export function restore(): State {
     )
       return initial;
     return {
-      ...v, experiment:v.experiment && Number.isInteger(v.experiment.ad) && v.experiment.ad>=0 && v.experiment.ad<3 && ["control","treatment","production"].every(k=>Number.isSafeInteger(v.experiment[k])&&v.experiment[k]>=0) ? v.experiment : draft,
+      ...v,
+      experiment:
+        v.experiment &&
+        Number.isInteger(v.experiment.ad) &&
+        v.experiment.ad >= 0 &&
+        v.experiment.ad < 3 &&
+        ["control", "treatment", "production"].every(
+          (k) => Number.isSafeInteger(v.experiment[k]) && v.experiment[k] >= 0,
+        )
+          ? v.experiment
+          : draft,
       history: v.history.filter(
         (p: Plan) =>
           p?.datasetVersion === "synthetic-v1" &&
@@ -220,7 +232,13 @@ export function Markets({
     const id = crypto.randomUUID(),
       branch = {
         id,
-        title: "Custom " + (state.custom.length + 1),
+        title:
+          "Custom " +
+          (1 +
+            Math.max(
+              0,
+              ...state.custom.map((b) => Number(b.title.split(" ")[1]) || 0),
+            )),
         parent: selected.id,
         a: [...selected.a],
       };
@@ -346,57 +364,16 @@ export function Markets({
       </div>
     );
   }
-  const comparison =
-    selected.id === "optimized"
-      ? branches.slice(0, 3)
-      : [branches[0], branches[2], selected].filter(
-          (b, i, all) => all.findIndex((x) => x.id === b.id) === i,
-        );
   return (
     <>
-      <section className="map">
-        <div className="maphead">
-          <label>
-            <GitFork size={15} /> SCENARIO LINEAGE
-          </label>
-          <button onClick={duplicate}>
-            <Plus size={14} /> Duplicate branch
-          </button>
-        </div>
-        <div className="rootnode">
-          <Layers3 size={19} />
-          <span>
-            Current market<small>{money(s.budget)} available</small>
-          </span>
-        </div>
-        <div className="branches">
-          {branches.map((b) => (
-            <button
-              className={"node " + (b.id === selected.id ? "selected" : "")}
-              key={b.id}
-              onClick={() => update({ selected: b.id })}
-            >
-              <label>
-                {b.parent === "market"
-                  ? "STRATEGY"
-                  : (
-                      "FROM " +
-                      (branches.find((x) => x.id === b.parent)?.title ??
-                        "saved branch")
-                    ).toUpperCase()}
-              </label>
-              <strong>{b.title}</strong>
-              <span>{money(s.budget - b.result.reserve)} rollout</span>
-              <small>
-                {b.result.p50 ?? "—"} P50 · {money(b.result.reserve)} reserve
-              </small>
-              <em className={b.valid ? "" : "pending"}>
-                {b.valid ? "Policy passed" : "Outside policy"}
-              </em>
-            </button>
-          ))}
-        </div>
-      </section>
+      <Lineage
+        branches={branches}
+        selected={selected}
+        budget={s.budget}
+        select={(id) => update({ selected: id })}
+        duplicate={duplicate}
+      />
+      <Compare branches={branches} selected={selected} />
       <div className="workgrid">
         <div className="panel">
           <label className="eyebrow">SCENARIO INPUTS</label>
@@ -500,7 +477,13 @@ export function Markets({
             <button
               onClick={() =>
                 update({
-                  custom: state.custom.filter((b) => b.id !== selected.id),
+                  custom: state.custom
+                    .filter((b) => b.id !== selected.id)
+                    .map((b) =>
+                      b.parent === selected.id
+                        ? { ...b, parent: selected.parent }
+                        : b,
+                    ),
                   selected: "optimized",
                 })
               }
@@ -510,44 +493,6 @@ export function Markets({
           )}
         </div>
       </div>
-      <div className="panel">
-        <label className="eyebrow">COMMON SEED · 500 SAMPLES</label>
-        <h2>Outcome intervals</h2>
-        <p>Conditional synthetic estimates under shared assumptions.</p>
-        {comparison.map((b) => (
-          <div className="interval" key={b.id}>
-            <b>{b.title}</b>
-            <span>
-              {b.result.p90 !== null && (
-                <i
-                  style={{
-                    left:
-                      (100 * b.result.p10!) /
-                        Math.max(
-                          1,
-                          ...comparison.map((b) => b.result.p90 ?? 0),
-                        ) +
-                      "%",
-                    width:
-                      (100 * (b.result.p90 - b.result.p10!)) /
-                        Math.max(
-                          1,
-                          ...comparison.map((b) => b.result.p90 ?? 0),
-                        ) +
-                      "%",
-                  }}
-                />
-              )}
-            </span>
-            <small>
-              {b.result.p90 === null
-                ? "Pending evidence"
-                : b.result.p10 + " – " + b.result.p90}
-            </small>
-          </div>
-        ))}
-      </div>
     </>
   );
 }
-

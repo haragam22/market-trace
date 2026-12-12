@@ -76,3 +76,4 @@ test("fixture validation rejects duplicate deliveries, invalid counts and broken
   }
 });
 test('experiment arms and production reconcile against reserve independently',async()=>{const {draft,experimentCost}=await import('../src/experiment.ts');assert.deepEqual(experimentCost(draft,35000),{total:15000,fits:true});assert.ok(!experimentCost(draft,14999).fits);assert.ok(!experimentCost({...draft,control:0},35000).fits)})
+test('currency and unknown rates use the intended Unicode glyphs',async()=>{const {money,pct}=await import('../src/metrics.ts');assert.equal(money(65000),'\u20b965,000');assert.equal(pct(null),'\u2014')})

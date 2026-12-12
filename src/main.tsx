@@ -26,16 +26,18 @@ import {
 import { data, observations, totals, money, pct, type Row } from "./metrics";
 import "./style.css";
 import "./markets.css";
+import "./refinement.css";
+import { Copilot } from "./Copilot";
 import { Markets, useWorkspace } from "./Markets";
 import { optimize, defaults } from "./engine";
-import {Learning} from "./Learning";
+import { Learning } from "./Learning";
 const links = [
   ["/", "Command Centre", LayoutDashboard],
   ["/forensics", "Market Forensics", ScanLine],
   ["/parallel", "Parallel Markets", GitFork],
-  ["/audience","Audience Twin",Target],
-  ["/creative","Creative Studio",Layers3],
-  ["/experiments","Experiment Lab",SlidersHorizontal],
+  ["/audience", "Audience Twin", Target],
+  ["/creative", "Creative Studio", Layers3],
+  ["/experiments", "Experiment Lab", SlidersHorizontal],
   ["/trace", "Decision Trace", ListTree],
 ] as const;
 export function go(path: string) {
@@ -194,9 +196,20 @@ export function App() {
               <Ledger rows={rows} inspect={setSource} />
             </>
           ) : route === "/forensics" ? (
-            <Forensics rows={rows} inspect={setSource} />
+            <>
+              <Copilot key={date} date={date} />
+              <Forensics rows={rows} inspect={setSource} />
+            </>
+          ) : ["/audience", "/creative", "/experiments"].includes(route) ? (
+            <Learning
+              route={route}
+              rows={rows}
+              w={w}
+              inspect={setSource}
+              navigate={go}
+            />
           ) : (
-            ["/audience","/creative","/experiments"].includes(route) ? <Learning route={route} rows={rows} w={w} inspect={setSource} navigate={go}/> : <Markets
+            <Markets
               route={route}
               rows={rows}
               w={w}
@@ -248,6 +261,24 @@ function Hero({
         <button className="primary" onClick={() => go("/parallel")}>
           Explore alternatives <ArrowRight size={16} />
         </button>
+      </div>
+      <div className="capitalRibbon">
+        <div>
+          <span>
+            Rollout <b>{money(spent)}</b>
+          </span>
+          <span>
+            Reserve <b>{money(w.state.s.budget - spent)}</b>
+          </span>
+        </div>
+        <div className="capitalTrack">
+          <i
+            style={{
+              width:
+                (w.state.s.budget ? (100 * spent) / w.state.s.budget : 0) + "%",
+            }}
+          />
+        </div>
       </div>
       <div className="terrain">
         <img
@@ -496,4 +527,3 @@ function Forensics({
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);
-
