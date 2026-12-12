@@ -1,0 +1,214 @@
+.map {
+  margin-top: 22px;
+  padding: 19px 22px 24px;
+  background-image:
+    radial-gradient(ellipse at 50% 20%, #6d45ad2b, transparent 52%),
+    radial-gradient(#978ba644 1px, transparent 1px);
+  background-size:
+    auto,
+    16px 16px;
+}
+.maphead,
+.maphead label,
+.rootnode,
+.check,
+.allocation,
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.maphead label,
+.node label {
+  font:
+    600 10px Consolas,
+    monospace;
+  letter-spacing: 1.5px;
+  color: #c4b5ec;
+}
+.maphead button {
+  background: #282532;
+  border-color: #514859;
+  color: #f0ebfa;
+  font-size: 12px;
+}
+.rootnode {
+  position: relative;
+  justify-content: center;
+  width: max-content;
+  margin: 15px auto 35px;
+  background: #292531;
+  border: 1px solid #898093;
+  border-radius: 9px;
+  padding: 10px 20px;
+  color: #f2edf9;
+}
+.rootnode small,
+.node small {
+  color: #c0b9ca;
+}
+.rootnode:after {
+  content: "";
+  position: absolute;
+  height: 18px;
+  top: 100%;
+  left: 50%;
+  border-left: 1px solid #86719f;
+}
+.branches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+.node {
+  position: relative;
+  display: grid;
+  justify-content: start;
+  text-align: left;
+  gap: 3px;
+  flex: 1 1 145px;
+  background: #25222f;
+  border-color: #595260;
+  color: white;
+  padding: 13px 15px;
+  animation: appear 0.27s ease-out;
+}
+.node:before {
+  content: "";
+  position: absolute;
+  top: -19px;
+  height: 17px;
+  width: calc(100% + 15px);
+  left: 50%;
+  border-top: 1px solid #86719f;
+  border-left: 1px solid #86719f;
+}
+.node:last-child:before {
+  width: 0;
+}
+.node.selected,
+.node:hover {
+  background: #342a47;
+  border-color: #aa8df4;
+  box-shadow: 0 0 18px #9569e126;
+}
+.node strong {
+  font-size: 20px;
+  letter-spacing: -0.04em;
+}
+.node em {
+  width: fit-content;
+  margin-top: 4px;
+  font-size: 10px;
+}
+.workgrid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 16px;
+}
+.panel h2 {
+  margin: 5px 0 12px;
+}
+.field,
+.allocation,
+.check {
+  margin: 8px 0;
+  padding: 6px 0;
+}
+.field input,
+.allocation input {
+  width: 96px;
+  text-align: right;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: #6543e5;
+}
+.result {
+  font-size: 42px;
+  letter-spacing: -0.06em;
+  font-weight: 620;
+  line-height: 1.2;
+}
+.result small {
+  display: inline;
+  letter-spacing: 0;
+}
+.panel p {
+  color: #62646c;
+  margin: 7px 0;
+}
+.allocation {
+  border-bottom: 1px solid #e7e3dd;
+}
+.panel hr {
+  border: 0;
+  border-top: 1px solid #e7e3dd;
+}
+.panel details {
+  margin: 12px 0;
+}
+.panel summary {
+  cursor: pointer;
+}
+.interval {
+  display: grid;
+  grid-template-columns: 105px 1fr 100px;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+.interval span {
+  height: 8px;
+  position: relative;
+  background: #f2eff5;
+  border-radius: 4px;
+}
+.interval i {
+  position: absolute;
+  height: 100%;
+  background: #9776e7;
+  border-radius: inherit;
+}
+.check {
+  border-bottom: 1px solid #e4e0d8;
+}
+.panel button + button {
+  margin-left: 4px;
+}
+@media (max-width: 740px) {
+  .workgrid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .map {
+    padding: 15px;
+  }
+  .branches {
+    gap: 8px;
+  }
+  .node {
+    flex-basis: 100%;
+    grid-template-columns: 1fr 1fr;
+  }
+  .node:before,
+  .rootnode:after {
+    display: none;
+  }
+  .node strong {
+    grid-row: 2;
+  }
+  .node label {
+    grid-column: 1;
+  }
+  .rootnode {
+    margin: 15px auto;
+  }
+  .interval {
+    grid-template-columns: 85px 1fr 85px;
+    gap: 8px;
+  }
+}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.gallery button{display:grid;text-align:left;justify-content:stretch;padding:10px}.gallery img{width:100%;border-radius:6px}.chosen{border-color:#6543e5;background:#f3efff}.constellation{display:flex;align-items:center;justify-content:center;gap:8px;padding:30px 8px;background:#f4f1f7;border-radius:12px}.constellation button{border-radius:50%;display:flex;flex-direction:column;line-height:1.1;font-size:24px;max-width:32%;aspect-ratio:1}.constellation small{font-size:12px;text-align:center}.labtitle{margin-top:24px}.panel button:disabled{opacity:.65;cursor:default}@media(max-width:650px){.gallery{gap:4px}.gallery button{padding:5px}.constellation button{height:auto!important;padding:4px}}

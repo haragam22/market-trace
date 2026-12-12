@@ -1,0 +1,76 @@
+{
+  "version": "synthetic-v1",
+  "business": "Playfield Toys",
+  "campaign": "Year-end campaign",
+  "ads": [
+    {
+      "id": "A-01",
+      "title": "Discount Rush",
+      "scope": "S-INSTAGRAM",
+      "cap": 50000,
+      "eligible": true,
+      "delivery": "D-01",
+      "published": "2026-12-08",
+      "end": "2026-12-07",
+      "impressions": 160000,
+      "clicks": 8000,
+      "spend": 40000
+    },
+    {
+      "id": "A-02",
+      "title": "Play in Action",
+      "scope": "S-GOOGLE",
+      "cap": 65000,
+      "eligible": true,
+      "delivery": "D-02",
+      "published": "2026-12-08",
+      "end": "2026-12-07",
+      "impressions": 150000,
+      "clicks": 4500,
+      "spend": 40000
+    },
+    {
+      "id": "A-03",
+      "title": "Creator Unboxing",
+      "scope": "S-INSTAGRAM",
+      "cap": 40000,
+      "eligible": true,
+      "delivery": "D-03",
+      "published": "2026-12-08",
+      "end": "2026-12-07",
+      "impressions": 120000,
+      "clicks": 6000,
+      "spend": 25000
+    }
+  ],
+  "reports": [
+    {
+      "id": "O-01",
+      "delivery": "D-01",
+      "published": "2026-12-10",
+      "confirmed": 400,
+      "returned": 80
+    },
+    {
+      "id": "O-02",
+      "delivery": "D-02",
+      "published": "2026-12-10",
+      "confirmed": 700,
+      "returned": 35
+    },
+    {
+      "id": "O-03",
+      "delivery": "D-03",
+      "published": "2026-12-10",
+      "confirmed": null,
+      "returned": null
+    },
+    {
+      "id": "O-04",
+      "delivery": "D-03",
+      "published": "2026-12-15",
+      "confirmed": 320,
+      "returned": 16
+    }
+  ]
+}
